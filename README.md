@@ -1,6 +1,24 @@
 # Road Object Detection and Tracking with YOLO26n and ByteTrack
 
-Fine-tuned YOLO26n on KITTI Object Detection and evaluated ByteTrack on the Car class in KITTI Tracking training sequence 0000. Experiments ran on Windows with CPU PyTorch.
+This portfolio fine-tunes YOLO26n on KITTI, evaluates ByteTrack across four KITTI Tracking sequences, and compares the front-camera pipeline with the official six-camera SparseDriveV2 Stage 1 checkpoint on three Bench2Drive routes. KITTI and front-camera inference ran on Windows CPU. SparseDriveV2 inference ran on an RTX 3090. Scoring runs on CPU.
+
+## Start here
+
+| Goal | Entry point | Inputs |
+| --- | --- | --- |
+| Inspect the main results | [KITTI distance-bin counts](kitti_car_recall_by_depth.csv), [KITTI TrackEval results](outputs/kitti-evidence), [Bench2Drive report](outputs/Bench2Drive.md) | Included |
+| Recreate the three-route comparison tables | Run the CSV-only command below | Python and included CSVs |
+| Run a quick image demo | [detect.py](detect.py) and Windows setup below | One image, pretrained YOLO26n weights |
+| Repeat KITTI training and evaluation | [prepare_kitti.py](prepare_kitti.py), [track_kitti.py](track_kitti.py), [evaluate_distance.py](evaluate_distance.py) and the commands below | KITTI Object Detection, KITTI Tracking |
+| Recompute Bench2Drive scores or run new inference | [Bench2Drive report](outputs/Bench2Drive.md) and [Stage 1 GPU setup](outputs/sparsedrive-stage1/README.md) | Extracted route, checkpoint and upstream config as applicable |
+
+From the repository root, rebuild the common-front counts and first-match tables without model weights:
+
+```powershell
+python outputs/compare_bench2drive_routes.py outputs/bench2drive-baseline/front-full outputs/bench2drive-parking-cutin outputs/bench2drive-junction-flow
+```
+
+The repository includes tabular results and selected figures. Download raw datasets and checkpoints separately. The [experimental folder](outputs/experimental) contains the synthetic camera projection check and DA3-Small scripts. The DA3 integration was tested with synthetic depth. Real DA3 model output is pending and is excluded from reported metrics.
 
 ## Setup on Windows
 

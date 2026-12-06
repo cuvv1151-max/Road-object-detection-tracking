@@ -1,0 +1,10 @@
+frame,gt_id,manual_finding,evaluation_action
+0000,19515,uncertain,retain_in_primary_denominator
+0004,19515,uncertain,retain_in_primary_denominator
+0010,19515,uncertain,retain_in_primary_denominator
+0019,19515,uncertain,retain_in_primary_denominator
+0010,19554,recognizable_same_lead_vehicle,retain_as_yolo_false_negative
+0019,19554,recognizable_same_lead_vehicle,retain_as_yolo_false_negative
+0000,19514,uncertain_image_blur,retain_in_primary_denominator
+0019,19514,uncertain_image_blur,retain_in_primary_denominator
+0000,19513,uncertain_image_blur,retain_in_primary_denominator
