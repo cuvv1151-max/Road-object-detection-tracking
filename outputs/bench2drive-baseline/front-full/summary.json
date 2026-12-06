@@ -1,0 +1,22 @@
+{
+  "start": 0,
+  "end": 325,
+  "confidence": 0.1,
+  "iou": 0.5,
+  "truth": "Projected vehicle boxes; no occlusion or CARLA subtype filtering",
+  "matched_track_id_changes": 2,
+  "detection": {
+    "TP": 93,
+    "FP": 31,
+    "FN": 1355,
+    "precision": 0.75,
+    "recall": 0.06422651933701658
+  },
+  "tracking": {
+    "TP": 52,
+    "FP": 1,
+    "FN": 1396,
+    "precision": 0.9811320754716981,
+    "recall": 0.03591160220994475
+  }
+}
