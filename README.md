@@ -16,6 +16,10 @@ python -m venv work/.venv
 
 The image demo downloads YOLO26n weights on first use. For training, put the pretrained checkpoint at `work/yolo26n.pt`. Obtain [KITTI Object Detection](https://www.cvlibs.net/datasets/kitti/eval_object.php) and [KITTI Tracking](https://www.cvlibs.net/datasets/kitti/eval_tracking.php) separately.
 
+## Multi-camera extension
+
+See the [Bench2Drive evaluation report](outputs/Bench2Drive.md) for three routes, same-vehicle overlays, and the first-match timeline.
+
 ## Detection
 
 Converted KITTI boxes for Car, Pedestrian, and Cyclist to YOLO format. A seeded split (42) yielded 6,000 training and 1,481 validation images. At 320 pixels, validation mAP50–95 increased from 16.0% after one epoch to 29.0% after ten epochs.
@@ -99,6 +103,11 @@ foreach ($size in 320,640) {
     & $yolo detect val model=runs/road/kitti_cpu_10epochs/weights/best.pt data=$data imgsz=$size batch=4 workers=0 device=cpu project=$project name="kitti_val_$size"
 }
 ```
+
+Training settings and epoch metrics are stored in `args.yaml` and `results.csv` in each training run directory. The validation logs are at `work/kitti_val_320_log.txt` and `work/kitti_val_640_verified.txt`. Detection latency measures inference per image. Tracking export throughput is measured separately.
+
+
+
 
 Training settings and epoch metrics are stored in `args.yaml` and `results.csv` in each training run directory. The validation logs are at `work/kitti_val_320_log.txt` and `work/kitti_val_640_verified.txt`. Detection latency measures inference per image. Tracking export throughput is measured separately.
 
