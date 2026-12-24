@@ -40,7 +40,8 @@ jobs:
       - name: Install CPU dependencies
         run: |
           python -m pip install torch==2.15.0 torchvision --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -r requirements.txt
+          python -m pip install -r requirements.txt onnx==1.24.0 onnxslim==0.1.101 onnxruntime==1.32.0
+          python -m pip install "trackeval @ git+https://github.com/JonathonLuiten/TrackEval.git@12c8791b303e0a0b50f753af204249e622d0281a"
 
       - name: Check syntax
         run: python -m compileall -q kitti_v2 outputs detect.py evaluate_distance.py prepare_kitti.py track_kitti.py

@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TABLE = HERE/'splits.csv'
+TABLE = Path(os.environ.get('KITTI_V2_TABLE', HERE/'splits.csv'))      # the tests bring a smaller one
 WORK = Path('work/kitti_v2')
 NAMES = ('Car', 'Pedestrian', 'Cyclist')          # as in prepare_kitti.py
 # Annotated objects in the two halves of the standard split (3DOP; the same counts appear in SECOND and OpenPCDet).
@@ -79,7 +79,8 @@ def check(devkit):
 
 
 def png_size(path):
-    head = Path(path).open('rb').read(24)
+    with open(path, 'rb') as f:
+        head = f.read(24)
     if head[:8] != b'\x89PNG\r\n\x1a\n':
         raise SystemExit(f'{path} is not a PNG file')
     return struct.unpack('>II', head[16:24])
@@ -141,7 +142,8 @@ def prepare(kitti, work=WORK, objects=OBJECTS):
         (work/f'{name}.yaml').write_text(
             f'path: "{work.as_posix()}"\ntrain: {name}.txt\nval: check.txt   # training images, only a sign of life\n'
             'names:\n' + ''.join(f'  {i}: {n}\n' for i, n in enumerate(NAMES)), encoding='utf-8')
-    summary = dict(images=len(rows), objects=counts, boxes=dict(boxes), lists={k: len(v) for k, v in lists.items()})
+    summary = dict(kitti=kitti.resolve().as_posix(), images=len(rows), objects=counts, boxes=dict(boxes),
+                   lists={k: len(v) for k, v in lists.items()})
     (work/'prepare.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     print(f"{len(rows):,} images ready in {work}: {len(std):,} for training, {len(rows) - len(std):,} held out by recording")
 
