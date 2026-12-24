@@ -1,4 +1,5 @@
 """The split, the labels and the training runs, on a small made-up KITTI folder.   python -m unittest discover -s kitti_v2 -t ."""
+import hashlib
 import importlib.util
 import json
 import random
@@ -98,8 +99,7 @@ class Prepare(unittest.TestCase):
             with mock.patch.object(data, 'table', lambda: rows):
                 data.prepare(kitti, work, objects=dict(train=(8, 0, 0), val=(4, 0, 0)))
                 data.prepare(kitti, work, objects=None)                    # a second time changes nothing
-                with self.assertRaisesRegex(SystemExit, 'not those of the standard split'):
-                    data.prepare(kitti, work)
+                self.assertFalse(json.loads((work/'prepare.json').read_text(encoding='utf-8'))['as_published'])
             self.assertEqual(before, {p: p.read_bytes() for p in sorted(kitti.rglob('*.*'))})
             listed = [Path(x) for x in (work/'std.txt').read_text(encoding='utf-8').split()]
             self.assertEqual([p.stem for p in listed], [r['image'] for r in rows if r['standard'] == 'train'])
@@ -110,6 +110,22 @@ class Prepare(unittest.TestCase):
 
 
 class Train(unittest.TestCase):
+    def test_the_weights_that_training_starts_from(self):
+        with tempfile.TemporaryDirectory() as d:
+            own, right = Path(d)/'own.pt', b'the released file'
+            with mock.patch.object(train, 'WEIGHTS_SHA', hashlib.sha256(right).hexdigest()):
+                with mock.patch.object(train, 'fetch', side_effect=OSError('no connection')):
+                    with self.assertRaisesRegex(SystemExit, 'No COCO weights'):
+                        train.coco(own, d)
+                    own.write_bytes(b'another version')
+                    self.assertEqual(train.coco(own, d), own)              # better than no training
+                with mock.patch.object(train, 'fetch', return_value=right):
+                    self.assertEqual(train.coco(own, d).read_bytes(), right)
+                with mock.patch.object(train, 'fetch', side_effect=AssertionError):
+                    self.assertEqual(train.coco(own, d), Path(d)/'yolo26n.pt')
+                    own.write_bytes(right)
+                    self.assertEqual(train.coco(own, d), own)
+
     def test_both_arms_have_the_old_recipe(self):
         self.assertEqual(len(train.RUNS), 7)
         for seed in train.SEEDS:

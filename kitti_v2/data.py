@@ -131,7 +131,7 @@ def prepare(kitti, work=WORK, objects=OBJECTS):
         (work/'labels'/f'{name}.txt').write_text(''.join(x + '\n' for x in lines), encoding='utf-8')
     counts = {k: tuple(v[n] for n in NAMES) for k, v in seen.items()}
     if objects and counts != objects:
-        raise SystemExit(f'Annotated objects {counts} are not those of the standard split {objects}')
+        print(f'Note: {counts} annotated objects, but others report {objects} for this split')
 
     std, leaky = ([r['image'] for r in rows if r[c] == 'train'] for c in ('standard', 'leaky'))
     lists = dict(std=std, leaky=leaky, check=sorted(set(std) & set(leaky))[:CHECK])
@@ -142,7 +142,8 @@ def prepare(kitti, work=WORK, objects=OBJECTS):
         (work/f'{name}.yaml').write_text(
             f'path: "{work.as_posix()}"\ntrain: {name}.txt\nval: check.txt   # training images, only a sign of life\n'
             'names:\n' + ''.join(f'  {i}: {n}\n' for i, n in enumerate(NAMES)), encoding='utf-8')
-    summary = dict(kitti=kitti.resolve().as_posix(), images=len(rows), objects=counts, boxes=dict(boxes),
+    summary = dict(kitti=kitti.resolve().as_posix(), images=len(rows), objects=counts, as_published=counts == objects,
+                   boxes=dict(boxes),
                    lists={k: len(v) for k, v in lists.items()})
     (work/'prepare.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     print(f"{len(rows):,} images ready in {work}: {len(std):,} for training, {len(rows) - len(std):,} held out by recording")

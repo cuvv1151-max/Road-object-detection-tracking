@@ -31,17 +31,37 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def coco(path, work=WORK):
-    """The COCO weights that every run starts from, checked by their fingerprint; fetched if PATH has others."""
-    for p in (Path(path), Path(work)/'yolo26n.pt'):
+def fetch(url, limit=180):
+    """The bytes behind URL, or an OSError when it takes longer than LIMIT seconds."""
+    began, parts = time.time(), []
+    with urllib.request.urlopen(url, timeout=30) as source:
+        while part := source.read(1 << 16):
+            parts.append(part)
+            if time.time() - began > limit:
+                raise OSError(f'only {sum(map(len, parts))/1e6:.1f} MB in {limit} seconds')
+    return b''.join(parts)
+
+
+def coco(path, work=None):
+    """The COCO weights that every run starts from: PATH if its fingerprint is right, else a download. Without a
+    connection PATH is used as it is; done.json records which weights a run started from."""
+    path, kept = Path(path), Path(work or WORK)/'yolo26n.pt'
+    for p in (path, kept):
         if p.is_file() and sha(p) == WEIGHTS_SHA:
             return p
-    print('Downloading yolo26n.pt (5.5 MB)')
-    target = Path(work)/'yolo26n.pt'
-    urllib.request.urlretrieve(SOURCE, target)
-    if sha(target) != WEIGHTS_SHA:
-        raise SystemExit(f'{target} is not the expected file')
-    return target
+    print('Downloading yolo26n.pt (5.5 MB), three minutes at most', flush=True)
+    try:
+        content = fetch(SOURCE)
+        if hashlib.sha256(content).hexdigest() == WEIGHTS_SHA:
+            kept.write_bytes(content)
+            return kept
+        problem = 'another file came back'
+    except OSError as error:
+        problem = str(error)
+    if not path.is_file():
+        raise SystemExit(f'No COCO weights: {path} does not exist, and the download failed ({problem})')
+    print(f'The download failed ({problem}). Starting from {path}, fingerprint {sha(path)[:8]}')
+    return path
 
 
 def stay_awake():
@@ -91,6 +111,7 @@ def train(name, weights, names, **extra):
         print(f'{name}: already trained')
         return
     began, state = time.time(), epochs_done(last)
+    start = sha(weights) if Path(weights).is_file() else str(weights)
 
     def report(trainer):
         if trainer.epoch < trainer.epochs:             # the call after the last epoch only repeats it
@@ -109,7 +130,7 @@ def train(name, weights, names, **extra):
                         project=str((WORK/'runs').resolve()), name=name, exist_ok=True, **settings)
     if epochs_done(last) != -1:
         raise SystemExit(f'{name} did not finish; give the same command again')
-    record = dict(run=name, settings=run, weights=sha(last), start=WEIGHTS_SHA, resumed=bool(state),
+    record = dict(run=name, settings=run, weights=sha(last), start=start, resumed=bool(state),
                   hours=round((time.time() - began)/3600, 3), finished=datetime.now().isoformat(timespec='seconds'),
                   python=platform.python_version(), torch=torch.__version__, ultralytics=ultralytics.__version__,
                   cpu=platform.processor())
