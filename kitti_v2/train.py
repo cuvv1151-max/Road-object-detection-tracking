@@ -64,10 +64,10 @@ def coco(path, work=None):
     return path
 
 
-def stay_awake():
-    """Windows does not go to sleep while this process runs. No setting is changed."""
+def stay_awake(screen=False):
+    """Windows does not go to sleep while this process runs, nor turn off the SCREEN if asked. No setting is changed."""
     if os.name == 'nt':
-        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001 | (0x00000002 if screen else 0))
 
 
 def yolo():

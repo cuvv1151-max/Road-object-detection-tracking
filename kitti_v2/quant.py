@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from kitti_v2 import detect, infer, night, score, timing, tracks
+from kitti_v2 import detect, infer, night, score, timing, tracks, train
 
 WORK = detect.WORK
 MODELS, FREEZE = WORK/'models', WORK/'freeze.json'
@@ -92,13 +92,24 @@ def other_devices(files):
     return out
 
 
+def ready():
+    """Nothing is timed on battery, with the screen off or asleep: this computer ran at half its speed for hours of the
+    night in which the models were trained (plan.md 10)."""
+    train.stay_awake(screen=True)
+    if timing.on_battery():
+        raise SystemExit('Connect the power adapter and give the same command again. Finished steps are kept.')
+
+
 def main(archive):
+    table = WORK/'timing.csv'
+    if not table.is_file():
+        ready()
     files, sizes = unpack(archive)
     pairs = dict(onnx=('onnx_fp32', pick(files)), openvino=('openvino_fp32', 'openvino_int8'),
                  tflite=('tflite_fp32', 'tflite_int8'))
     detect.everything([(n, f, infer.DEPLOY, 'test') for n, f in files.items()], at_once=3)
-    table = WORK/'timing.csv'
     if not table.is_file():
+        ready()
         rows = timing.rounds(files | dict(pytorch=night.weights('std640')), ROUNDS)
         with table.open('w', newline='', encoding='utf-8') as f:
             w = csv.DictWriter(f, list(rows[0]), lineterminator='\n')

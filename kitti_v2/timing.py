@@ -2,7 +2,9 @@
 
     python -m kitti_v2.timing MODEL [DEVICE]       # one visit: 20 images to warm up, then 100; prints a line of JSON
 """
+import ctypes
 import json
+import os
 import random
 import subprocess
 import sys
@@ -14,6 +16,20 @@ import numpy as np
 from kitti_v2 import detect, infer
 
 IMAGES, WARM, THREADS = 100, 20, 4
+
+
+class Power(ctypes.Structure):
+    """SYSTEM_POWER_STATUS of Windows."""
+    _fields_ = [(n, ctypes.c_ubyte) for n in ('line', 'flag', 'percent', 'saver')] + \
+               [(n, ctypes.c_ulong) for n in ('left', 'full')]
+
+
+def on_battery():
+    """True when Windows says that the power adapter is not connected: the processor is slower then."""
+    if os.name != 'nt':
+        return False
+    now = Power()
+    return bool(ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(now))) and now.line == 0
 
 
 def visit(model, device='CPU'):

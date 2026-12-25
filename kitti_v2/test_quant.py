@@ -193,6 +193,19 @@ class Exported(unittest.TestCase):
             self.assertLess(np.abs(infer.runner(small, shape)(images[0])[4:] - weights(images[0])[4:]).max(), .1)
 
 
+class Speed(unittest.TestCase):
+    def test_nothing_is_timed_on_battery(self):
+        self.assertIsInstance(timing.on_battery(), bool)
+        with tempfile.TemporaryDirectory() as d:
+            with (mock.patch.object(quant, 'WORK', Path(d)), mock.patch.object(timing, 'on_battery', return_value=True),
+                  mock.patch.object(quant, 'unpack', side_effect=LookupError)):
+                with self.assertRaisesRegex(SystemExit, 'power adapter'):
+                    quant.main('models.zip')
+                (Path(d)/'timing.csv').write_text('round,name,net,whole\n', encoding='utf-8')
+                with self.assertRaises(LookupError):           # already timed: the rest may run on battery
+                    quant.main('models.zip')
+
+
 class Devices(unittest.TestCase):
     def test_a_missing_runtime_stops_nothing(self):
         with mock.patch.object(infer, 'runner', side_effect=ImportError('no openvino')):
