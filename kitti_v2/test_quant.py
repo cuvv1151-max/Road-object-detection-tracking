@@ -3,6 +3,7 @@ import csv
 import importlib.util
 import json
 import os
+import shutil
 import tempfile
 import unittest
 import zipfile
@@ -16,6 +17,7 @@ from kitti_v2.test_data import small
 
 ULTRALYTICS = importlib.util.find_spec('ultralytics')
 TRACKEVAL = importlib.util.find_spec('trackeval')
+MATPLOTLIB = importlib.util.find_spec('matplotlib')
 
 
 class Groups(unittest.TestCase):
@@ -204,6 +206,18 @@ class Speed(unittest.TestCase):
                 (Path(d)/'timing.csv').write_text('round,name,net,whole\n', encoding='utf-8')
                 with self.assertRaises(LookupError):           # already timed: the rest may run on battery
                     quant.main('models.zip')
+
+
+class Report(unittest.TestCase):
+    @unittest.skipUnless(MATPLOTLIB, 'matplotlib is not installed')
+    def test_both_figures_can_be_drawn_from_the_published_results(self):
+        from kitti_v2 import plot
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copytree(plot.HERE/'results', Path(d)/'results')
+            with mock.patch.object(plot, 'HERE', Path(d)):
+                plot.main()
+            for name in ('int8', 'split'):
+                self.assertGreater((Path(d)/f'figures/{name}.png').stat().st_size, 20_000)
 
 
 class Devices(unittest.TestCase):

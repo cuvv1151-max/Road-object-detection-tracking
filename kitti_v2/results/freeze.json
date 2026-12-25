@@ -1,0 +1,26 @@
+{
+ "choice": "onnx_int8_c",
+ "map": {
+  "onnx_fp32": 61.61548223610179,
+  "onnx_int8_a": 59.78728499018915,
+  "onnx_int8_b": 59.507765319939544,
+  "onnx_int8_c": 59.87523613725768
+ },
+ "milliseconds": {
+  "onnx_fp32": 6.623,
+  "onnx_int8_a": 14.758,
+  "onnx_int8_b": 6.977,
+  "onnx_int8_c": 4.673
+ },
+ "models": {
+  "onnx_fp32": "ebf60bff958b37b029289cd9c25f4aa5411bf265fd844ce4af9bab7e09e9122c",
+  "onnx_int8_a": "707c0c81fcbe486e2fb0623fe463d88dcde045394b03546f5fec40129acd0081",
+  "onnx_int8_b": "d4f2ef358024995be1c0b91bb3806340a7dfe5f46b89622a7fac37dce919465f",
+  "onnx_int8_c": "1ccd15ac68182119f94cf75ac46812fc3d1321caa30cdd79a91fb13f93c76ad8",
+  "openvino_fp32": "00a8dcd29d47a5fbffebfe52bd0f5b5de9c0f164cb3e089be999a8a3cab9bbaa",
+  "openvino_int8": "ffebbb2e294dce802401640cd706ef377afdd043aa6de73a94ade8dd49b6a402",
+  "tflite_fp32": "d5f530fe89ac6652b81adfb681612ce42c48892f6c8d3f7f9c3d4204e32eccfc",
+  "tflite_int8": "334ab2ff5369e6b46b65f9490d37e380110d98f95a322fc750cd2e2aecc6df7b",
+  "tflite_w8": "32fdfcff17e7832f4ab9da9d9cfd07a604a78f1acb5c3b2f86c948002eb19d6e"
+ }
+}

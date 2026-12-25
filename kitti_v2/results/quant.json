@@ -1,0 +1,650 @@
+{
+ "decisions": {
+  "onnx": {
+   "int8": "onnx_int8_c",
+   "loss": {
+    "mAP50": {
+     "first": 53.05,
+     "second": 53.85,
+     "difference": -0.79,
+     "interval": [
+      -1.355,
+      -0.161
+     ],
+     "by_seed": [
+      -0.79
+     ]
+    },
+    "mAP50-95": {
+     "first": 31.58,
+     "second": 32.24,
+     "difference": -0.66,
+     "interval": [
+      -1.294,
+      -0.268
+     ],
+     "by_seed": [
+      -0.66
+     ]
+    }
+   },
+   "speed": {
+    "value": 1.159,
+    "interval": [
+     1.097,
+     1.323
+    ]
+   },
+   "Q1": false,
+   "Q2": false
+  },
+  "openvino": {
+   "int8": "openvino_int8",
+   "loss": {
+    "mAP50": {
+     "first": 53.55,
+     "second": 53.85,
+     "difference": -0.3,
+     "interval": [
+      -0.579,
+      0.235
+     ],
+     "by_seed": [
+      -0.3
+     ]
+    },
+    "mAP50-95": {
+     "first": 31.86,
+     "second": 32.24,
+     "difference": -0.38,
+     "interval": [
+      -0.686,
+      -0.089
+     ],
+     "by_seed": [
+      -0.38
+     ]
+    }
+   },
+   "speed": {
+    "value": 1.832,
+    "interval": [
+     1.709,
+     1.936
+    ]
+   },
+   "Q1": true,
+   "Q2": true
+  },
+  "tflite": {
+   "int8": "tflite_int8",
+   "loss": {
+    "mAP50": {
+     "first": 53.22,
+     "second": 53.85,
+     "difference": -0.62,
+     "interval": [
+      -0.812,
+      -0.142
+     ],
+     "by_seed": [
+      -0.62
+     ]
+    },
+    "mAP50-95": {
+     "first": 31.74,
+     "second": 32.24,
+     "difference": -0.5,
+     "interval": [
+      -0.711,
+      -0.212
+     ],
+     "by_seed": [
+      -0.5
+     ]
+    }
+   },
+   "speed": {
+    "value": 1.876,
+    "interval": [
+     1.737,
+     2.035
+    ]
+   },
+   "Q1": true,
+   "Q2": true
+  }
+ },
+ "milliseconds": {
+  "pytorch": {
+   "net": 12.94,
+   "whole": 14.73
+  },
+  "openvino_fp32": {
+   "net": 5.57,
+   "whole": 7.02
+  },
+  "tflite_fp32": {
+   "net": 11.98,
+   "whole": 13.8
+  },
+  "onnx_int8_b": {
+   "net": 7.31,
+   "whole": 8.87
+  },
+  "onnx_int8_c": {
+   "net": 4.74,
+   "whole": 6.17
+  },
+  "tflite_w8": {
+   "net": 47.12,
+   "whole": 49.9
+  },
+  "onnx_int8_a": {
+   "net": 14.55,
+   "whole": 16.32
+  },
+  "onnx_fp32": {
+   "net": 5.49,
+   "whole": 7.02
+  },
+  "openvino_int8": {
+   "net": 3.04,
+   "whole": 4.36
+  },
+  "tflite_int8": {
+   "net": 6.39,
+   "whole": 7.95
+  }
+ },
+ "megabytes": {
+  "onnx_fp32": 9.74,
+  "onnx_int8_a": 2.91,
+  "onnx_int8_b": 2.91,
+  "onnx_int8_c": 3.02,
+  "openvino_fp32": 9.94,
+  "openvino_int8": 3.24,
+  "tflite_fp32": 9.82,
+  "tflite_int8": 2.91,
+  "tflite_w8": 2.78
+ },
+ "other_devices": {
+  "GPU": {
+   "openvino_fp32": 2.116,
+   "openvino_int8": 2.063
+  },
+  "NPU": {
+   "openvino_fp32": 2.748,
+   "openvino_int8": 3.73
+  }
+ },
+ "models": {
+  "onnx_fp32": {
+   "mAP50": {
+    "value": 53.85,
+    "interval": [
+     47.426,
+     59.909
+    ]
+   },
+   "mAP50-95": {
+    "value": 32.24,
+    "interval": [
+     29.745,
+     36.685
+    ]
+   },
+   "Car": {
+    "AP50": 86.84,
+    "AP50-95": 60.51
+   },
+   "Pedestrian": {
+    "AP50": 51.26,
+    "AP50-95": 25.33
+   },
+   "Cyclist": {
+    "AP50": 23.44,
+    "AP50-95": 10.89
+   }
+  },
+  "onnx_int8_a": {
+   "mAP50": {
+    "value": 53.07,
+    "interval": [
+     46.404,
+     59.827
+    ]
+   },
+   "mAP50-95": {
+    "value": 31.56,
+    "interval": [
+     28.93,
+     35.963
+    ]
+   },
+   "Car": {
+    "AP50": 86.32,
+    "AP50-95": 59.39
+   },
+   "Pedestrian": {
+    "AP50": 49.69,
+    "AP50-95": 24.5
+   },
+   "Cyclist": {
+    "AP50": 23.2,
+    "AP50-95": 10.78
+   }
+  },
+  "onnx_int8_b": {
+   "mAP50": {
+    "value": 53.02,
+    "interval": [
+     46.228,
+     59.689
+    ]
+   },
+   "mAP50-95": {
+    "value": 31.57,
+    "interval": [
+     28.926,
+     35.853
+    ]
+   },
+   "Car": {
+    "AP50": 86.31,
+    "AP50-95": 59.34
+   },
+   "Pedestrian": {
+    "AP50": 49.71,
+    "AP50-95": 24.53
+   },
+   "Cyclist": {
+    "AP50": 23.05,
+    "AP50-95": 10.84
+   }
+  },
+  "onnx_int8_c": {
+   "mAP50": {
+    "value": 53.05,
+    "interval": [
+     46.179,
+     59.72
+    ]
+   },
+   "mAP50-95": {
+    "value": 31.58,
+    "interval": [
+     28.868,
+     35.948
+    ]
+   },
+   "Car": {
+    "AP50": 86.2,
+    "AP50-95": 59.26
+   },
+   "Pedestrian": {
+    "AP50": 49.28,
+    "AP50-95": 24.24
+   },
+   "Cyclist": {
+    "AP50": 23.67,
+    "AP50-95": 11.24
+   }
+  },
+  "openvino_fp32": {
+   "mAP50": {
+    "value": 53.85,
+    "interval": [
+     47.423,
+     59.909
+    ]
+   },
+   "mAP50-95": {
+    "value": 32.24,
+    "interval": [
+     29.745,
+     36.685
+    ]
+   },
+   "Car": {
+    "AP50": 86.84,
+    "AP50-95": 60.51
+   },
+   "Pedestrian": {
+    "AP50": 51.26,
+    "AP50-95": 25.33
+   },
+   "Cyclist": {
+    "AP50": 23.44,
+    "AP50-95": 10.89
+   }
+  },
+  "openvino_int8": {
+   "mAP50": {
+    "value": 53.55,
+    "interval": [
+     47.207,
+     59.519
+    ]
+   },
+   "mAP50-95": {
+    "value": 31.86,
+    "interval": [
+     29.319,
+     36.158
+    ]
+   },
+   "Car": {
+    "AP50": 86.52,
+    "AP50-95": 59.59
+   },
+   "Pedestrian": {
+    "AP50": 50.27,
+    "AP50-95": 24.66
+   },
+   "Cyclist": {
+    "AP50": 23.85,
+    "AP50-95": 11.33
+   }
+  },
+  "tflite_fp32": {
+   "mAP50": {
+    "value": 53.85,
+    "interval": [
+     47.426,
+     59.909
+    ]
+   },
+   "mAP50-95": {
+    "value": 32.24,
+    "interval": [
+     29.745,
+     36.685
+    ]
+   },
+   "Car": {
+    "AP50": 86.84,
+    "AP50-95": 60.51
+   },
+   "Pedestrian": {
+    "AP50": 51.26,
+    "AP50-95": 25.33
+   },
+   "Cyclist": {
+    "AP50": 23.44,
+    "AP50-95": 10.89
+   }
+  },
+  "tflite_int8": {
+   "mAP50": {
+    "value": 53.22,
+    "interval": [
+     46.793,
+     59.491
+    ]
+   },
+   "mAP50-95": {
+    "value": 31.74,
+    "interval": [
+     29.23,
+     36.249
+    ]
+   },
+   "Car": {
+    "AP50": 86.42,
+    "AP50-95": 59.58
+   },
+   "Pedestrian": {
+    "AP50": 49.67,
+    "AP50-95": 24.73
+   },
+   "Cyclist": {
+    "AP50": 23.58,
+    "AP50-95": 10.92
+   }
+  },
+  "tflite_w8": {
+   "mAP50": {
+    "value": 53.7,
+    "interval": [
+     47.089,
+     60.099
+    ]
+   },
+   "mAP50-95": {
+    "value": 32.19,
+    "interval": [
+     29.588,
+     36.648
+    ]
+   },
+   "Car": {
+    "AP50": 86.79,
+    "AP50-95": 60.19
+   },
+   "Pedestrian": {
+    "AP50": 50.61,
+    "AP50-95": 25.17
+   },
+   "Cyclist": {
+    "AP50": 23.71,
+    "AP50-95": 11.2
+   }
+  },
+  "std640": {
+   "mAP50": {
+    "value": 53.85,
+    "interval": [
+     47.423,
+     59.909
+    ]
+   },
+   "mAP50-95": {
+    "value": 32.24,
+    "interval": [
+     29.745,
+     36.685
+    ]
+   },
+   "Car": {
+    "AP50": 86.84,
+    "AP50-95": 60.51
+   },
+   "Pedestrian": {
+    "AP50": 51.26,
+    "AP50-95": 25.33
+   },
+   "Cyclist": {
+    "AP50": 23.44,
+    "AP50-95": 10.89
+   }
+  }
+ },
+ "best": "openvino",
+ "tracking": {
+  "openvino_fp32": {
+   "0001": {
+    "HOTA": 65.06,
+    "DetA": 61.26,
+    "AssA": 69.5,
+    "IDF1": 85.62,
+    "switches": 17,
+    "missed": 409,
+    "false": 163
+   },
+   "0004": {
+    "HOTA": 59.58,
+    "DetA": 61.35,
+    "AssA": 57.99,
+    "IDF1": 80.46,
+    "switches": 16,
+    "missed": 156,
+    "false": 7
+   },
+   "0007": {
+    "HOTA": 67.74,
+    "DetA": 66.37,
+    "AssA": 69.27,
+    "IDF1": 88.15,
+    "switches": 26,
+    "missed": 205,
+    "false": 146
+   },
+   "0008": {
+    "HOTA": 53.91,
+    "DetA": 54.99,
+    "AssA": 53.75,
+    "IDF1": 70.97,
+    "switches": 8,
+    "missed": 287,
+    "false": 7
+   },
+   "0015": {
+    "HOTA": 61.11,
+    "DetA": 58.44,
+    "AssA": 64.06,
+    "IDF1": 87.12,
+    "switches": 1,
+    "missed": 111,
+    "false": 2
+   },
+   "0019": {
+    "HOTA": 56.7,
+    "DetA": 56.74,
+    "AssA": 57.41,
+    "IDF1": 74.35,
+    "switches": 1,
+    "missed": 237,
+    "false": 30
+   },
+   "0020": {
+    "HOTA": 58.45,
+    "DetA": 52.58,
+    "AssA": 65.4,
+    "IDF1": 73.27,
+    "switches": 18,
+    "missed": 1766,
+    "false": 131
+   },
+   "all": {
+    "HOTA": 61.28,
+    "DetA": 57.68,
+    "AssA": 65.66,
+    "IDF1": 79.31,
+    "switches": 87,
+    "missed": 3171,
+    "false": 486
+   }
+  },
+  "openvino_int8": {
+   "0001": {
+    "HOTA": 64.75,
+    "DetA": 61.3,
+    "AssA": 68.71,
+    "IDF1": 85.08,
+    "switches": 17,
+    "missed": 416,
+    "false": 167
+   },
+   "0004": {
+    "HOTA": 58.43,
+    "DetA": 61.26,
+    "AssA": 55.86,
+    "IDF1": 78.35,
+    "switches": 21,
+    "missed": 157,
+    "false": 7
+   },
+   "0007": {
+    "HOTA": 67.56,
+    "DetA": 65.85,
+    "AssA": 69.45,
+    "IDF1": 88.13,
+    "switches": 25,
+    "missed": 204,
+    "false": 155
+   },
+   "0008": {
+    "HOTA": 54.04,
+    "DetA": 55.75,
+    "AssA": 53.16,
+    "IDF1": 71.0,
+    "switches": 10,
+    "missed": 274,
+    "false": 10
+   },
+   "0015": {
+    "HOTA": 61.48,
+    "DetA": 58.88,
+    "AssA": 64.35,
+    "IDF1": 88.05,
+    "switches": 1,
+    "missed": 101,
+    "false": 4
+   },
+   "0019": {
+    "HOTA": 55.78,
+    "DetA": 55.47,
+    "AssA": 57.11,
+    "IDF1": 73.53,
+    "switches": 1,
+    "missed": 246,
+    "false": 36
+   },
+   "0020": {
+    "HOTA": 58.1,
+    "DetA": 52.08,
+    "AssA": 65.14,
+    "IDF1": 73.16,
+    "switches": 20,
+    "missed": 1797,
+    "false": 130
+   },
+   "all": {
+    "HOTA": 60.97,
+    "DetA": 57.4,
+    "AssA": 65.3,
+    "IDF1": 79.04,
+    "switches": 95,
+    "missed": 3195,
+    "false": 509
+   }
+  }
+ },
+ "kitti_ap": {
+  "openvino_fp32": {
+   "Car": [
+    96.04,
+    85.43,
+    79.85
+   ],
+   "Pedestrian": [
+    66.49,
+    58.36,
+    52.73
+   ],
+   "Cyclist": [
+    40.24,
+    24.92,
+    24.68
+   ]
+  },
+  "openvino_int8": {
+   "Car": [
+    95.65,
+    84.98,
+    79.42
+   ],
+   "Pedestrian": [
+    65.15,
+    57.14,
+    51.75
+   ],
+   "Cyclist": [
+    40.07,
+    25.29,
+    25.01
+   ]
+  }
+ }
+}
